@@ -152,8 +152,14 @@ export COMMON_BUILD_MAKEPATH?=$(CURDIR)/testCommon
 # SUBDIR - The current subdirectory it's building.
 
 
+# Output outside BDIR: an empty libs directory and a copy of each built
+# image under binaries/<board>. Both default to the tree; set them to a
+# writable place to build from a read-only tree.
+export ARC_LIBS_DIR ?= $(CURDIR)/libs
+export ARC_BINARIES_DIR ?= $(CURDIR)/binaries
+
 libs:
-	mkdir -p $@
+	mkdir -p $(ARC_LIBS_DIR)
 
 .PHONY: all
 

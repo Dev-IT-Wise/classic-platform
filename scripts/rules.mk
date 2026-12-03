@@ -5,6 +5,10 @@
 
 # By default, create a srec file.
 
+# Output outside the object directory; the top makefile sets both
+ARC_BINARIES_DIR ?= $(ROOTDIR)/binaries
+ARC_LIBS_DIR ?= $(ROOTDIR)/libs
+
 # Board settings
 include $(ROOTDIR)/boards/build_config_bsw.mk
 include $(board_path)/build_config.mk
@@ -265,7 +269,7 @@ copydist : FORCE
 .PHONY : copyapp
 copyapp : $(COPY_APP_INCLUDES)
 	@mkdir -p $(BDIR)/$(DISTRONAME)/libs
-	@cp $(ROOTDIR)/binaries/$(board_name)/$(PROJECTNAME).a $(BDIR)/$(DISTRONAME)/libs
+	@cp $(ARC_BINARIES_DIR)/$(board_name)/$(PROJECTNAME).a $(BDIR)/$(DISTRONAME)/libs
 	
 .PHONY: distro
 distro: distro_dir copydist copyapp
@@ -284,7 +288,7 @@ clean_obj: FORCE
 
 # Clean both the local obj folder, and the central binaries folder 
 clean: clean_obj
-	$(Q)-rm -v $(ROOTDIR)/binaries/$(board_name)/*
+	$(Q)-rm -v $(ARC_BINARIES_DIR)/$(board_name)/*
 	
 .PHONY : config 
 config: FORCE
@@ -342,7 +346,7 @@ endif
 
 FORCE:
 
-$(ROOTDIR)/binaries/$(board_name):
+$(ARC_BINARIES_DIR)/$(board_name):
 	@mkdir -p $@
 
 all-mod += $(build-hex-y) $(build-exe-y) $(build-srec-y) 
@@ -355,9 +359,9 @@ endif
 	
 
 .PHONY all:
-all: |  show_build module_config $(ROOTDIR)/binaries/$(board_name) $(all-mod) $(all-mod-post)
-all: show_build module_config $(all-mod) $(all-mod-post) $(ROOTDIR)/binaries/$(board_name) 
-	@cp -v $(all-mod) $(all-mod-post) $(os-orti-y) $(ROOTDIR)/binaries/$(board_name)
+all: |  show_build module_config $(ARC_BINARIES_DIR)/$(board_name) $(all-mod) $(all-mod-post)
+all: show_build module_config $(all-mod) $(all-mod-post) $(ARC_BINARIES_DIR)/$(board_name) 
+	@cp -v $(all-mod) $(all-mod-post) $(os-orti-y) $(ARC_BINARIES_DIR)/$(board_name)
 
 .SUFFIXES:
 .PRECIOUS: %.s
@@ -423,11 +427,11 @@ endif
 $(os-orti-y): Os.orti
 	@cp $< $@
 
-.PHONY $(ROOTDIR)/libs:
-$(ROOTDIR)/libs:
+.PHONY $(ARC_LIBS_DIR):
+$(ARC_LIBS_DIR):
 	$(Q)mkdir -p $@
 
-dep-y += $(ROOTDIR)/libs
+dep-y += $(ARC_LIBS_DIR)
 	
 # lib output
 $(build-lib-y): $(dep-y) $(obj-y)
