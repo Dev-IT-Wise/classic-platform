@@ -279,7 +279,7 @@ include $(EA-MOD-MK)
 
 # Gpt
 GPT-MOD-MK?=$(ROOTDIR)/mcal/Gpt/gpt.mod.mk
-include $(GPT-MOD-MK)  
+-include $(GPT-MOD-MK)  
 
 # Dma
 DMA-MOD-MK?=$(ROOTDIR)/drivers/dma.mod.mk
@@ -306,11 +306,11 @@ endif
 
 # Mcu
 MCU-MOD-MK?=$(ROOTDIR)/mcal/Mcu/mcu.mod.mk
-include $(MCU-MOD-MK)  
+-include $(MCU-MOD-MK)  
 
 # Port
 PORT-MOD-MK?=$(ROOTDIR)/mcal/Port/port.mod.mk
-include $(PORT-MOD-MK) 
+-include $(PORT-MOD-MK) 
 
 # CPU specific
 # kernel
@@ -349,7 +349,7 @@ inc-$(CFG_MPC55XX) +=  $(ROOTDIR)/$(ARCH_DRIVER_PATH-y)/delivery/mpc5500_h7f/inc
 
 # Eth, Ethernet
 ETH-MOD-MK?=$(ROOTDIR)/mcal/Eth/eth.mod.mk
-include $(ETH-MOD-MK)
+-include $(ETH-MOD-MK)
 
 # Eth SM
 ETHSM-MOD-MK?=$(ROOTDIR)/communication/EthSM/EthSM.mod.mk
@@ -380,7 +380,7 @@ include $(FRSM-MOD-MK)
 
 # Can
 CAN-MOD-MK?=$(ROOTDIR)/mcal/Can/Can.mod.mk
-include $(CAN-MOD-MK) 
+-include $(CAN-MOD-MK) 
 
 CANTRCV-MOD-MK?=$(ROOTDIR)/drivers/CanTrcv/cantrcv.mod.mk
 include $(CANTRCV-MOD-MK) 
@@ -395,11 +395,11 @@ include $(CANTP-MOD-MK)
 
 #Dio
 DIO-MOD-MK?=$(ROOTDIR)/mcal/Dio/dio.mod.mk
-include $(DIO-MOD-MK)
+-include $(DIO-MOD-MK)
 
 #Adc
 ADC-MOD-MK?=$(ROOTDIR)/mcal/Adc/Adc.mod.mk
-include $(ADC-MOD-MK)
+-include $(ADC-MOD-MK)
 
 #FrTp
 FRTP-MOD-MK?=$(ROOTDIR)/communication/FrTp/FrTp.mod.mk
@@ -424,7 +424,7 @@ endif
 
 # Spi
 SPI-MOD-MK?=$(ROOTDIR)/mcal/Spi/spi.mod.mk
-include $(SPI-MOD-MK)
+-include $(SPI-MOD-MK)
 
 # NvM
 NVM-MOD-MK?=$(ROOTDIR)/memory/NvM/NvM.mod.mk
@@ -448,7 +448,7 @@ obj-$(USE_FLS_SST25XX) += Fls_SST25xx_Cfg.o
 
 #Wdg
 WDG-MOD-MK?=$(ROOTDIR)/mcal/Wdg/Wdg.mod.mk
-include $(WDG-MOD-MK)
+-include $(WDG-MOD-MK)
 
 #WdgIf
 WDGIF-MOD-MK?=$(ROOTDIR)/safety_security/WdgIf/WdgIf.mod.mk
@@ -460,7 +460,7 @@ include $(WDGM-MOD-MK)
 
 #Pwm
 PWM-MOD-MK?=$(ROOTDIR)/mcal/Pwm/Pwm.mod.mk
-include $(PWM-MOD-MK)
+-include $(PWM-MOD-MK)
 
 # Ocu
 OCU-MOD-MK?=$(ROOTDIR)/drivers/ocu.mod.mk
@@ -627,12 +627,12 @@ obj-y += version.o
 
 # IPC for JAC6
 IPC-MK?=$(ROOTDIR)/mcal/arch/jacinto/ipc.mk
-include $(IPC-MK)
+-include $(IPC-MK)
 
 #I2C for mpc
 ifeq ($(USE_I2C_MPC),y) 
 I2C_MPC-MOD-MK?=$(ROOTDIR)/mcal/arch/mpc5xxx/src/contrib/i2c/i2c_MPC.mod.mk
-include $(I2C_MPC-MOD-MK)
+-include $(I2C_MPC-MOD-MK)
 endif  
 
 ifeq ($(CFG_TIMER),y)

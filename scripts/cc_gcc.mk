@@ -175,7 +175,7 @@ endif
 
 
 # Get information from GCC and save it in gcc_path_probe.tmp
-gcc_info := $(shell touch gcc_path_probe.c;$(CC) -v -c gcc_path_probe.c &> gcc_path_probe.tmp; rm gcc_path_probe.c)
+gcc_info := $(shell touch gcc_path_probe.c;$(CC) -v -c gcc_path_probe.c > gcc_path_probe.tmp 2>&1; rm gcc_path_probe.c)
 
 # Extract the built in include paths from the information
 gcc_include := $(subst \,/,$(shell gawk -f $(TOPDIR)/scripts/gcc_getinclude.awk gcc_path_probe.tmp; rm gcc_path_probe.tmp))

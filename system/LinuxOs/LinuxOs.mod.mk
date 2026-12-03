@@ -18,6 +18,13 @@ vpath-$(USE_LINUXOS) += $(ROOTDIR)/system/LinuxOs/src
 vpath-$(USE_LINUXOS) += $(ROOTDIR)/system/LinuxOs/pmc_sync_status_reader
 CFLAGS += -D__PROGNAME__=\"$(PROJECTNAME)\"
 
+# os_main.h and pmc_sync_status_reader.h define variables in headers that
+# several sources include. GCC 10 and later default to -fno-common and then
+# reject them at link time; -fcommon keeps the pre-GCC 10 behaviour.
+ifdef USE_LINUXOS
+cflags-post-y += -fcommon
+endif
+
 
 # Antons ADPM project doesn't use the MCU module, but needs Mcu.o
 ifndef USE_MCU

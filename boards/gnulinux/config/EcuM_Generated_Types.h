@@ -13,8 +13,8 @@
  *-------------------------------- Arctic Core -----------------------------*/
 
 
-#if !(((ECUM_SW_MAJOR_VERSION == 2) && (ECUM_SW_MINOR_VERSION == 3)) )
-#error EcuM: Configuration file expected BSW module version to be 2.3.\*
+#if !(((ECUM_SW_MAJOR_VERSION == 3) && (ECUM_SW_MINOR_VERSION == 1)) )
+#error EcuM: Configuration file expected BSW module version to be 3.1.\*
 #endif
 
 

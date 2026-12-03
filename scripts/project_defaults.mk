@@ -85,7 +85,7 @@ all:
 clean:	
 	@echo Removing dir $(boarddir) 
 	rm -rfv obj_$(boarddir)
-	rm -rfv $(ROOTDIR)/binaries/$(boarddir)/$(PROJECTNAME)*
+	rm -rfv $(or $(ARC_BINARIES_DIR),$(ROOTDIR)/binaries)/$(boarddir)/$(PROJECTNAME)*
 	@echo done!
 
 endif
