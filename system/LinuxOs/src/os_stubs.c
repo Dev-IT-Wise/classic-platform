@@ -19,7 +19,6 @@
 */
 
 #include <Os.h>
-#include <Com_Types.h>
 #include <Rte_EcuM_Type.h>
 
 //#include <os_i.h>       /* OS_SYS_PTR */
