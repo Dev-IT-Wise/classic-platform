@@ -24,8 +24,8 @@ production ECU is made. There is no warranty (GPL-2.0, sections 11 and 12).
 
 ## What Dev IT Wise changed
 
-Branch `devitwise/gnulinux`, based on upstream commit `09433770` ("Remove
-GPLv2 violating files", 2020-04-02). All changes dated 2026-12-03.
+Based on upstream commit `09433770` ("Remove GPLv2 violating files",
+2020-04-02). All changes dated 2026-12-03.
 
 | Change | Files |
 |---|---|
@@ -38,6 +38,9 @@ GPLv2 violating files", 2020-04-02). All changes dated 2026-12-03.
 | The GCC include probe redirects with `> file 2>&1` instead of bash's `&>`, which a POSIX `/bin/sh` (dash) runs in the background | `scripts/cc_gcc.mk` |
 | New: a minimal `gnulinux` example, LINUXOS and Det, with a hand-written Os configuration: a 10 ms task activated by a cyclic alarm | `examples/gnulinux/hello/` |
 | New: this file | `README.devitwise.md` |
+| New: a simulated Can driver for the `gnulinux` board (AUTOSAR 4.0.3 Can API, Can types including `Can_IdType`), which exchanges SocketCAN frames with a user-space bus; `CAN` is an available module of the board and the build takes the driver from `drivers/Can` | `drivers/Can/`, `boards/gnulinux/build_config.mk` |
+| New: a `gnulinux` CAN example, Com, PduR, CanIf and the simulated Can driver with hand-written configurations, and its test | `examples/gnulinux/can/` |
+| New: a GitHub Actions workflow that builds and runs both examples on Debian bookworm for every pull request and push to `master`; it publishes nothing | `.github/workflows/gnulinux.yml` |
 
 Upstream's 2020-04-02 commit "Remove GPLv2 violating files" removed a MISRA
 deviation reporter (`scripts/misraDeviationReporter/`) and
@@ -75,8 +78,26 @@ example has a minimal one because LINUXOS includes it.
 Known noise: without a PTP daemon the virtual ECU logs about once a second
 that it cannot connect to `/tmp/ptp_sync_status.uds`. It runs normally.
 
-## Not here yet
+## The simulated CAN bus
 
-The tree has no CAN driver (upstream's `mcal/Can` was never published). A
-simulated Can driver for the `gnulinux` board, which exchanges SocketCAN
-frames with a user-space bus, will be added to this fork.
+Upstream's `mcal/Can` was never published; `drivers/Can` is a Can driver
+for the `gnulinux` board written for this fork. Each started controller
+connects to a Unix domain socket of type `SOCK_SEQPACKET` at
+`$ARC_CAN_SIM_DIR/<bus name>.sock` (default directory `/tmp`; the bus name
+is `CanSimBusName` of the controller's configuration). A broker on that
+socket forwards every frame to every other connected node. One packet is
+one frame in Linux SocketCAN layout: `struct can_frame` (16 bytes) or
+`struct canfd_frame` (72 bytes), with `CAN_EFF_FLAG` for an extended
+identifier. No kernel module and no privilege is needed. The driver is
+polled through its main functions. Without a broker a controller still
+starts and drops what it sends, so an ECU runs without a bus.
+
+The CAN example sends the signal `Speed` in frame `0x100` every 100 ms and
+expects a peer to answer with frame `0x101` carrying the value + 1. Its test
+runs it without a bus (it exits 1 after three seconds) and with a broker
+and a peer written in Python (it exits 0 after five round trips):
+
+```
+make BOARDDIR=gnulinux BDIR=examples/gnulinux/can CROSS_COMPILE= all
+python3 -I examples/gnulinux/can/test_can.py
+```

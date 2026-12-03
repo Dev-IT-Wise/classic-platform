@@ -1,0 +1,36 @@
+# Copyright (C) 2026 Dev IT Wise
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Builds and runs the gnulinux examples on Debian bookworm: hello, and the
+# CAN example with its test of the simulated Can driver. Publishes nothing.
+name: gnulinux
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: debian:bookworm
+    timeout-minutes: 20
+    steps:
+      - name: Install the build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends gcc make gawk libc6-dev python3 git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Build hello
+        run: make BOARDDIR=gnulinux BDIR=examples/gnulinux/hello CROSS_COMPILE= all
+      - name: Run hello
+        run: |
+          examples/gnulinux/hello/obj_gnulinux/hello.elf -f -l 3 | tee hello.log
+          grep -q "hello: Task10ms ran 200 times" hello.log
+      - name: Build the CAN example
+        run: make BOARDDIR=gnulinux BDIR=examples/gnulinux/can CROSS_COMPILE= all
+      - name: Test the simulated Can driver
+        run: python3 -I examples/gnulinux/can/test_can.py

@@ -32,6 +32,9 @@ MOD_AVAIL+=FRTP
 MOD_AVAIL+=ETHIF
 MOD_AVAIL+=TCPIP
 MOD_AVAIL+=CANTRCV
+# Simulated Can driver: frames on a user-space bus (drivers/Can)
+MOD_AVAIL+=CAN
+CAN-MOD-MK=$(ROOTDIR)/drivers/Can/Can.mod.mk
 
 # Required modules
 #MOD_USE += 
